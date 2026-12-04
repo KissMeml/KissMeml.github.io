@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mantle · 卡密授权与 APK 注入管理</title>
+  <meta name="description" content="Mantle 为 Android 应用提供卡密授权、启动弹窗、APK 注入、设备绑定和使用统计。手机端、Web 后台与注入壳一套跑通。" />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">Mantle<em>Console</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">功能</a>
+      <a href="#flow">流程</a>
+      <a href="#shell">注入壳</a>
+      <a href="#faq">常见问题</a>
+      <a class="nav-cta" href="https://mantle.kissme.vip/v1/console/latest.apk">下载</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="dot"></span> Android 卡密授权 · 本机注入</div>
+        <h1>把授权和注入，<br /><span class="grad">收进一套系统</span></h1>
+        <p class="lede">
+          Mantle 把卡密、启动弹窗、APK 注入、设备绑定和使用统计连在一起。
+          手机控制台、Web 后台和注入壳，一套跑通。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://mantle.kissme.vip/v1/console/latest.apk">
+            下载控制台
+            <span class="arrow">→</span>
+          </a>
+          <a class="btn ghost" href="#features">看看功能</a>
+        </div>
+        <div class="hero-meta">
+          <span>当前版本 <strong id="version">2.4.26</strong></span>
+          <span class="sep"></span>
+          <a href="https://mantle.kissme.vip/admin/">管理后台</a>
+          <span class="sep"></span>
+          <a href="https://mantle.kissme.vip/v1/console/changelog">更新日志</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="mock">
+          <div class="mock-top">
+            <span class="mock-dot red"></span>
+            <span class="mock-dot yellow"></span>
+            <span class="mock-dot green"></span>
+            <span class="mock-title">Mantle · 使用数据</span>
+          </div>
+          <div class="mock-stats">
+            <div class="mock-stat">
+              <span class="mock-label">今日打开</span>
+              <strong>1,284</strong>
+              <em class="up">+18.6%</em>
+            </div>
+            <div class="mock-stat">
+              <span class="mock-label">活跃设备</span>
+              <strong>326</strong>
+              <em class="up">+4.2%</em>
+            </div>
+            <div class="mock-stat">
+              <span class="mock-label">累计设备</span>
+              <strong>2,097</strong>
+              <em class="muted">全部授权</em>
+            </div>
+          </div>
+          <div class="mock-chart">
+            <div class="chart-head">
+              <span>最近 7 天</span>
+              <span class="chip">打开次数</span>
+            </div>
+            <div class="bars">
+              <div class="bar" style="--h: 42%"><span></span></div>
+              <div class="bar" style="--h: 58%"><span></span></div>
+              <div class="bar" style="--h: 51%"><span></span></div>
+              <div class="bar" style="--h: 72%"><span></span></div>
+              <div class="bar" style="--h: 64%"><span></span></div>
+              <div class="bar" style="--h: 86%"><span></span></div>
+              <div class="bar active" style="--h: 100%"><span></span></div>
+            </div>
+            <div class="chart-foot">
+              <span>11-28</span><span>11-29</span><span>11-30</span><span>12-01</span>
+              <span>12-02</span><span>12-03</span><span>今天</span>
+            </div>
+          </div>
+          <div class="mock-row">
+            <span class="tag">糯米Sky</span>
+            <span class="mono">卡密_糯米Sky_未使用_36张.csv</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot"></span> 核心功能</div>
+        <h2>从发卡到启用的整条链路</h2>
+        <p>不再拼几个脚本和表格，授权、注入、弹窗、统计都在一个地方。</p>
+      </div>
+      <div class="grid features">
+        <article class="card reveal">
+          <div class="icon">🔑</div>
+          <h3>卡密批量管理</h3>
+          <p>生成、导入、导出、分组、冻结、解绑和批量删除。支持自动识别「卡密,时长,状态」CSV，明文原样保存。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">📦</div>
+          <h3>本机注入</h3>
+          <p>APK 不出手机，只把 Manifest 交给服务端换注入包，在本地重打包、加密、签名和安装；也支持从文件选择 APK。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">💬</div>
+          <h3>启动卡密弹窗</h3>
+          <p>标题、公告、Logo、背景、五色、按钮和动作都能配。每个应用可单独开关弹窗，关闭后启动直接进入原应用。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">📱</div>
+          <h3>设备绑定</h3>
+          <p>一机一码、不解绑或一机多开。卡密详情能看到使用人、用户 ID、手机型号和脱敏设备编号。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">📈</div>
+          <h3>使用统计</h3>
+          <p>按天记录打开次数和活跃设备，App 与 Web 后台都能看今日数据和最近 7 天趋势。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🛡️</div>
+          <h3>壳与签名</h3>
+          <p>统一签名密钥、响应 Ed25519 验签、TLS 证书固定、完整性检查和 native 看门狗，注入产物带防护。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="flow">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot"></span> 三步跑通</div>
+        <h2>创建、注入、发卡</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal">
+          <span class="step-no">01</span>
+          <div>
+            <h3>创建应用</h3>
+            <p>填 App ID、名称和包名。重新注入时按包名自动复用原配置，卡密和授权不会重建。</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="step-no">02</span>
+          <div>
+            <h3>本机注入</h3>
+            <p>选已安装应用或文件里的 APK，选稳定/紧凑模式，重打包、签名后安装。安装包保存在 Mantle/Inject。</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="step-no">03</span>
+          <div>
+            <h3>配置与发卡</h3>
+            <p>配好启动弹窗、公告和试用，导入或生成卡密。用户在启动页输入卡密后即可进入原应用。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section shell" id="shell">
+      <div class="shell-copy reveal">
+        <div class="eyebrow"><span class="dot"></span> 注入壳</div>
+        <h2>授权通过，才进原应用</h2>
+        <p>壳在启动时完成签名校验、设备校验和租约验证，通过后拉起原应用。网络异常时按本地租约放行，后台封禁或到期会即时失效。</p>
+        <ul class="checks">
+          <li>Ed25519 响应签名</li>
+          <li>TLS / SPKI 证书固定</li>
+          <li>包体完整性校验</li>
+          <li>native 看门狗</li>
+          <li>壳类名随机化</li>
+          <li>设备指纹绑定</li>
+        </ul>
+      </div>
+      <div class="shell-panel reveal" aria-hidden="true">
+        <div class="panel-row"><span>授权状态</span><strong class="ok">正常</strong></div>
+        <div class="panel-row"><span>剩余时长</span><strong>27 天 6 小时</strong></div>
+        <div class="panel-row"><span>绑定设备</span><strong>Xiaomi 14</strong></div>
+        <div class="panel-row"><span>设备编号</span><strong class="mono">d_x7Kp2mQ9</strong></div>
+        <div class="panel-btn">进入应用</div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot"></span> 常见问题</div>
+        <h2>你可能想问</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal">
+          <summary>支持哪些类型的应用？</summary>
+          <p>支持能正常读取的普通 APK，以及 Splash 模式的应用。加固/加密包和分卷安装包暂不支持直接注入，会提前识别并提示。</p>
+        </details>
+        <details class="reveal">
+          <summary>需要 root 吗？</summary>
+          <p>不需要。采用系统安装器安装，有 root 时卸载旧版会更干净，但不是必需条件。</p>
+        </details>
+        <details class="reveal">
+          <summary>应用更新后要重新注入吗？</summary>
+          <p>要。注入版和商店原版签名不同，通常无法直接覆盖更新。重新注入会复用原来的应用配置和卡密，不用重新配。</p>
+        </details>
+        <details class="reveal">
+          <summary>换手机后卡密还能用吗？</summary>
+          <p>取决于绑定模式。一机一码需要解绑或换绑；不绑定模式可以直接使用。管理员可以在后台解绑设备。</p>
+        </details>
+        <details class="reveal">
+          <summary>关闭卡密弹窗后还能统计吗？</summary>
+          <p>能。壳启动时仍会上报打开事件，使用统计不受弹窗开关影响。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta reveal">
+      <h2>把下一款应用接进 Mantle</h2>
+      <p>下载控制台，创建应用，注入第一个包。</p>
+      <div class="hero-actions center">
+        <a class="btn primary" href="https://mantle.kissme.vip/v1/console/latest.apk">下载控制台<span class="arrow">→</span></a>
+        <a class="btn ghost" href="https://mantle.kissme.vip/admin/">打开管理后台</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand small">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">Mantle<em>Console</em></span>
+    </div>
+    <div class="footer-links">
+      <a href="https://mantle.kissme.vip/v1/console/latest.apk">下载</a>
+      <a href="https://mantle.kissme.vip/v1/console/changelog">更新日志</a>
+      <a href="https://mantle.kissme.vip/admin/">管理后台</a>
+    </div>
+    <p class="copyright">© <span id="year"></span> Mantle · 卡密授权与 APK 注入管理</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
