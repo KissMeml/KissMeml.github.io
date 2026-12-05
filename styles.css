@@ -68,15 +68,13 @@ a { color: inherit; text-decoration: none; }
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
+  display: block;
+  flex: none;
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #6d8bff, #3f5fe8);
-  color: #fff;
-  font-weight: 800;
-  box-shadow: 0 6px 20px rgba(70, 100, 255, 0.35);
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgba(10, 20, 45, 0.35);
 }
 
 .brand-text { font-size: 17px; }
