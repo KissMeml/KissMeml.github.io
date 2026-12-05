@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>更新日志 · Mantle</title>
+  <meta name="description" content="Mantle 控制台历史版本与更新内容。" />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="favicon.svg?v=2" alt="" />
+      <span class="brand-text">Mantle<em>Console</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#flow">流程</a>
+      <a href="index.html#shell">注入壳</a>
+      <a href="index.html#faq">常见问题</a>
+      <a class="nav-cta" href="https://mantle.echoyyds.top/v1/console/latest.apk">下载</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top" class="changelog-main">
+    <section class="section">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot"></span> CHANGELOG</div>
+        <h1>更新日志</h1>
+        <p>控制台每个版本的更新内容，按发布时间倒序排列。</p>
+      </div>
+      <div id="changelog" class="changelog" aria-live="polite">
+        <div class="changelog-loading">正在加载更新日志…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand small">
+      <img class="brand-mark" src="favicon.svg?v=2" alt="" />
+      <span class="brand-text">Mantle<em>Console</em></span>
+    </div>
+    <div class="footer-links">
+      <a href="https://mantle.echoyyds.top/v1/console/latest.apk">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="https://mantle.echoyyds.top/admin/">管理后台</a>
+    </div>
+    <p class="copyright">© <span id="year"></span> Mantle · 卡密授权与 APK 注入管理</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    (function () {
+      var box = document.getElementById("changelog");
+      fetch("https://mantle.echoyyds.top/v1/console/changelog", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (json) {
+          var items = (json && json.data) || [];
+          if (!items.length) throw new Error("empty");
+          box.innerHTML = items.map(function (item, index) {
+            var rows = (item.items || []).map(function (text) {
+              return "<li>" + escapeHtml(text) + "</li>";
+            }).join("");
+            return '<article class="release' + (index === 0 ? " latest" : "") + '">' +
+              '<div class="release-head">' +
+                '<strong>v' + escapeHtml(item.version || "") + '</strong>' +
+                (index === 0 ? '<span class="release-tag">最新</span>' : '') +
+                '<time>' + escapeHtml(item.date || "") + '</time>' +
+              '</div>' +
+              '<ul class="release-notes">' + rows + '</ul>' +
+            '</article>';
+          }).join("");
+        })
+        .catch(function () {
+          box.innerHTML = '<div class="changelog-loading">更新日志加载失败，请稍后再试。</div>';
+        });
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+    })();
+  </script>
+</body>
+</html>
